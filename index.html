@@ -56,12 +56,29 @@ header {
   gap:8px;
   font-weight:bold;
 }
+.avatar {
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:var(--yellow);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:22px;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
 .profile-button .avatar {
   width:30px;
   height:30px;
   font-size:17px;
 }
-
 main {
   max-width:1100px;
   margin:25px auto;
@@ -127,14 +144,8 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   overflow:hidden;
   box-shadow:0 3px 18px #0000000a;
 }
-.sidebar {
-  border-right:1px solid #eee;
-  min-width:0;
-}
-.side-head {
-  padding:20px;
-  border-bottom:1px solid #eee;
-}
+.sidebar { border-right:1px solid #eee;min-width:0; }
+.side-head { padding:20px;border-bottom:1px solid #eee; }
 .side-head h2 { margin:0 0 12px; }
 .tabs { display:flex;gap:8px; }
 .tabs button {
@@ -147,7 +158,6 @@ button:disabled { opacity:.55;cursor:not-allowed; }
 }
 .tabs button.active { background:var(--yellow); }
 .list { max-height:540px;overflow-y:auto; }
-
 .person {
   padding:15px;
   display:flex;
@@ -157,18 +167,6 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   cursor:pointer;
 }
 .person:hover,.person.selected { background:#fffde0; }
-
-.avatar {
-  width:43px;
-  height:43px;
-  border-radius:50%;
-  background:var(--yellow);
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size:22px;
-  flex-shrink:0;
-}
 .person-info { min-width:0;flex:1; }
 .person-info strong { display:block; }
 .person-info small {
@@ -179,7 +177,6 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-
 .chat {
   display:flex;
   flex-direction:column;
@@ -196,7 +193,6 @@ button:disabled { opacity:.55;cursor:not-allowed; }
 }
 .chat-head h3 { margin:0; }
 .chat-head small { color:#888; }
-
 .messages {
   flex:1;
   min-height:400px;
@@ -234,8 +230,8 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   margin-bottom:6px;
 }
 .message-author .avatar {
-  width:25px;
-  height:25px;
+  width:29px;
+  height:29px;
   font-size:14px;
 }
 .bubble small {
@@ -267,7 +263,6 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   max-width:90%;
   text-align:center;
 }
-
 .modal-bg {
   position:fixed;
   inset:0;
@@ -283,7 +278,7 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   border-radius:18px;
   padding:22px;
   width:100%;
-  max-width:420px;
+  max-width:440px;
   max-height:90vh;
   overflow-y:auto;
 }
@@ -296,31 +291,21 @@ button:disabled { opacity:.55;cursor:not-allowed; }
 .modal-actions button { flex:1; }
 
 .avatar-preview {
-  width:86px;
-  height:86px;
+  width:100px;
+  height:100px;
   border-radius:50%;
   background:var(--yellow);
   display:grid;
   place-items:center;
-  font-size:48px;
+  font-size:54px;
   margin:15px auto;
+  overflow:hidden;
+  border:3px solid #171717;
 }
-.avatar-grid {
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:9px;
-  margin:15px 0;
-}
-.avatar-choice {
-  border:2px solid #eee;
-  background:#fafafa;
-  border-radius:13px;
-  aspect-ratio:1;
-  font-size:27px;
-}
-.avatar-choice.selected {
-  border-color:#d0ca00;
-  background:#fffde0;
+.avatar-preview img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 .profile-name {
   text-align:center;
@@ -332,7 +317,48 @@ button:disabled { opacity:.55;cursor:not-allowed; }
   color:#888;
   font-size:12px;
 }
-
+.creator-options {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin:12px 0;
+}
+.creator-options button {
+  border:2px solid #eee;
+  background:#fafafa;
+  border-radius:12px;
+  padding:12px 4px;
+  font-size:25px;
+}
+.creator-options button.selected {
+  border-color:#d0ca00;
+  background:#fffde0;
+}
+.colour-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:12px 0;
+}
+.colour-choice {
+  width:34px;
+  height:34px;
+  border:3px solid white;
+  outline:1px solid #ddd;
+  border-radius:50%;
+}
+.colour-choice.selected { outline:3px solid #171717; }
+.upload-label {
+  display:block;
+  background:#f3f3f3;
+  padding:13px;
+  text-align:center;
+  border-radius:11px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:12px 0;
+}
+.upload-label input { display:none; }
 footer {
   text-align:center;
   color:#999;
@@ -359,7 +385,6 @@ footer {
 
 <header>
   <div class="logo">SnapClass <span>👻</span></div>
-
   <div class="header-right">
     <div class="header-user" id="headerUser">WELCOME</div>
     <button class="profile-button hidden" id="profileButton" type="button">
@@ -382,16 +407,11 @@ footer {
           <input id="username" placeholder="Choose a username"
             maxlength="20" autocomplete="username">
         </div>
-
         <input id="email" type="email" placeholder="Email address"
           required autocomplete="email">
-
         <input id="password" type="password" placeholder="Password"
           required minlength="8" autocomplete="current-password">
-
-        <button class="primary" id="authButton" type="submit">
-          LOG IN
-        </button>
+        <button class="primary" id="authButton" type="submit">LOG IN</button>
       </form>
 
       <button class="switch" id="switchAuth" type="button">
@@ -409,19 +429,15 @@ footer {
     <aside class="sidebar">
       <div class="side-head">
         <h2>Messages 💬</h2>
-
         <div class="tabs">
           <button class="active" id="chatsTab">Chats</button>
           <button id="peopleTab">People</button>
         </div>
-
         <input id="search" placeholder="Search usernames...">
-
         <button class="secondary" id="groupButton" style="width:100%">
           + Create group
         </button>
       </div>
-
       <div class="list" id="list">
         <div class="empty">Your chats will appear here.</div>
       </div>
@@ -433,10 +449,7 @@ footer {
           <h3 id="chatTitle">Welcome to SnapClass 👻</h3>
           <small id="chatSubtitle">Choose a chat to get started</small>
         </div>
-
-        <button class="secondary" id="reportButton" hidden>
-          Report
-        </button>
+        <button class="secondary" id="reportButton" hidden>Report</button>
       </div>
 
       <div class="messages" id="messages">
@@ -450,7 +463,6 @@ footer {
       <form class="composer" id="messageForm">
         <input id="messageInput" placeholder="Select a chat first..."
           maxlength="2000" disabled autocomplete="off">
-
         <button class="primary" type="submit" id="sendButton" disabled>
           SEND
         </button>
@@ -466,18 +478,15 @@ footer {
 
 <div id="notice" class="hidden"></div>
 
-<!-- GROUP MODAL -->
 <div class="modal-bg hidden" id="modalBg">
   <div class="modal">
     <h2 id="modalTitle">Create a group</h2>
     <p class="subtitle" id="modalDescription">
       Add a group name and usernames.
     </p>
-
     <input id="groupName" placeholder="Group name" maxlength="40">
     <input id="groupMembers"
       placeholder="Usernames, separated by commas">
-
     <div class="modal-actions">
       <button class="secondary" id="cancelModal">Cancel</button>
       <button class="primary" id="confirmGroup">CREATE</button>
@@ -485,32 +494,51 @@ footer {
   </div>
 </div>
 
-<!-- PROFILE MODAL -->
 <div class="modal-bg hidden" id="profileModalBg">
   <div class="modal">
     <h2 style="text-align:center">Your profile 👻</h2>
     <p class="subtitle" style="text-align:center">
-      Choose an emoji avatar for your SnapClass account.
+      Create your own SnapClass look!
     </p>
 
     <div class="avatar-preview" id="avatarPreview">👻</div>
     <div class="profile-name" id="profileName">@username</div>
-    <div class="profile-hint">Your username cannot be changed here.</div>
+    <div class="profile-hint">Customise your profile picture below.</div>
 
-    <h3>Choose your avatar</h3>
-    <div class="avatar-grid" id="avatarGrid"></div>
+    <h3>Choose a face</h3>
+    <div class="creator-options" id="faceOptions"></div>
+
+    <h3>Choose an accessory</h3>
+    <div class="creator-options" id="accessoryOptions"></div>
+
+    <h3>Background colour</h3>
+    <div class="colour-options" id="colourOptions"></div>
+
+    <h3>Or upload your own picture</h3>
+    <label class="upload-label">
+      📸 CHOOSE PROFILE PICTURE
+      <input type="file" id="pfpUpload"
+        accept="image/png,image/jpeg,image/webp">
+    </label>
+    <p class="subtitle" id="uploadStatus">
+      PNG, JPG or WEBP. Maximum 5MB.
+    </p>
 
     <div class="modal-actions">
       <button class="secondary" id="cancelProfile">Cancel</button>
       <button class="primary" id="saveProfile">SAVE PROFILE</button>
     </div>
+    <button class="secondary" id="logoutButton"
+      style="width:100%;margin-top:12px;color:#c62828">
+      LOG OUT
+    </button>
   </div>
 </div>
 
 <script>
 (() => {
   // =====================================
-  // SNAPCLASS - SUPABASE CONFIGURATION
+  // SUPABASE CONFIGURATION
   // =====================================
 
   const SUPABASE_URL =
@@ -522,11 +550,24 @@ footer {
   const $ = id => document.getElementById(id);
 
   const AVATARS = [
-    "👻","😀","😎","🤩","🥳",
-    "🐶","🐱","🦊","🐼","🐸",
-    "🐵","🦁","🐯","🐨","🐧",
-    "🦄","🐲","🤖","👽","🎃",
-    "⚽","🏎️","🚗","🏁","⭐"
+    "👻","😀","😎","🤩","🥳","😈","🤖","🐱",
+    "🐼","🦊","🐸","🐵","🦁","🐯","🐨","🐧",
+    "🦄","🐲","👽","🎃","⚽","🏎️","🚗","🏁","⭐"
+  ];
+
+  const FACES = [
+    "😀","😎","🤩","🥳","😈","🤖",
+    "👻","🐱","🐼","🦊","🐸","🐵"
+  ];
+
+  const ACCESSORIES = [
+    "","👑","🕶️","🎧","⭐","🎩","⚽","🏁"
+  ];
+
+  const COLOURS = [
+    "#fffc00","#ff9f43","#ff6b81","#a29bfe",
+    "#74b9ff","#55efc4","#fd79a8","#dfe6e9",
+    "#6c5ce7","#00cec9","#fab1a0","#2d3436"
   ];
 
   let db = null;
@@ -534,19 +575,22 @@ footer {
   let profile = null;
   let currentConversation = null;
   let currentIsGroup = false;
-  let currentChatName = "";
-  let mode = "login";
   let view = "chats";
   let channel = null;
-  let selectedAvatar = "👻";
+  let mode = "login";
   let searchTimer = null;
+  let selectedFace = "👻";
+  let selectedAccessory = "";
+  let selectedColour = "#fffc00";
+  let selectedFile = null;
+  let previewURL = null;
+  let entering = false;
+  let activeUserId = null;
 
   function notice(message) {
     $("notice").textContent = message;
     $("notice").classList.remove("hidden");
-
     clearTimeout(notice.timer);
-
     notice.timer = setTimeout(() => {
       $("notice").classList.add("hidden");
     },3500);
@@ -559,26 +603,32 @@ footer {
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g,c => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
+      "&":"&amp;","<":"&lt;",">":"&gt;",
+      '"':"&quot;","'":"&#39;"
     })[c]);
-  }
-
-  function initials(name) {
-    return (name || "?").slice(0,2).toUpperCase();
   }
 
   function avatarOf(person) {
     return person?.avatar_emoji || "👻";
   }
 
+  function avatarMarkup(person,extraClass="") {
+    const url = person?.avatar_url;
+    const emoji = escapeHTML(avatarOf(person));
+
+    if (url && /^https:\/\//i.test(url)) {
+      return `<div class="avatar ${extraClass}">
+        <img src="${escapeHTML(url)}" alt="Profile picture"
+        loading="lazy" onerror="this.remove();this.parentElement.textContent='👻'">
+      </div>`;
+    }
+
+    return `<div class="avatar ${extraClass}">${emoji}</div>`;
+  }
+
   function timeText(date) {
     return new Date(date).toLocaleTimeString([],{
-      hour:"2-digit",
-      minute:"2-digit"
+      hour:"2-digit",minute:"2-digit"
     });
   }
 
@@ -597,9 +647,7 @@ footer {
       ? "Join your school community."
       : "Sign in to your chats.";
 
-    $("authButton").textContent = signup
-      ? "SIGN UP"
-      : "LOG IN";
+    $("authButton").textContent = signup ? "SIGN UP" : "LOG IN";
 
     $("switchAuth").textContent = signup
       ? "Already have an account? Log in"
@@ -639,24 +687,19 @@ footer {
         const {data,error} = await db.auth.signUp({
           email,
           password,
-          options:{
-            data:{username}
-          }
+          options:{data:{username}}
         });
 
         if (error) throw error;
 
         if (!data.session) {
-          notice(
-            "Check your email to confirm your account, then log in."
-          );
+          notice("Check your email to confirm your account, then log in.");
         } else {
           notice("Account created!");
         }
       } else {
         const {error} = await db.auth.signInWithPassword({
-          email,
-          password
+          email,password
         });
 
         if (error) throw error;
@@ -669,7 +712,7 @@ footer {
   };
 
   // =====================================
-  // PROFILE
+  // PROFILE DISPLAY
   // =====================================
 
   async function loadProfile() {
@@ -681,10 +724,7 @@ footer {
     if (error) throw error;
 
     profile = data;
-
-    if (!profile.avatar_emoji) {
-      profile.avatar_emoji = "👻";
-    }
+    if (!profile.avatar_emoji) profile.avatar_emoji = "👻";
 
     updateProfileDisplay();
   }
@@ -693,44 +733,133 @@ footer {
     if (!profile) return;
 
     $("headerUser").textContent = "@" + profile.username;
-    $("headerAvatar").textContent = avatarOf(profile);
+    $("headerAvatar").innerHTML = "";
+
+    if (profile.avatar_url &&
+        /^https:\/\//i.test(profile.avatar_url)) {
+      const img = document.createElement("img");
+      img.src = profile.avatar_url;
+      img.alt = "Your profile picture";
+      img.onerror = () => {
+        img.remove();
+        $("headerAvatar").textContent = avatarOf(profile);
+      };
+      $("headerAvatar").appendChild(img);
+    } else {
+      $("headerAvatar").textContent = avatarOf(profile);
+    }
+
     $("profileName").textContent = "@" + profile.username;
-    $("avatarPreview").textContent = avatarOf(profile);
   }
 
-  function renderAvatarChoices() {
-    $("avatarGrid").innerHTML = "";
+  // =====================================
+  // AVATAR CREATOR
+  // =====================================
 
-    AVATARS.forEach(emoji => {
+  function renderCreatorChoices() {
+    $("faceOptions").innerHTML = "";
+    $("accessoryOptions").innerHTML = "";
+    $("colourOptions").innerHTML = "";
+
+    FACES.forEach(face => {
       const button = document.createElement("button");
-
       button.type = "button";
+      button.textContent = face;
       button.className =
-        "avatar-choice" +
-        (selectedAvatar === emoji ? " selected" : "");
-
-      button.textContent = emoji;
-      button.setAttribute("aria-label","Choose " + emoji);
+        selectedFace === face ? "selected" : "";
 
       button.onclick = () => {
-        selectedAvatar = emoji;
-        $("avatarPreview").textContent = emoji;
-        renderAvatarChoices();
+        selectedFace = face;
+        clearSelectedFile();
+        renderCreatorChoices();
+        updateCreatorPreview();
       };
 
-      $("avatarGrid").appendChild(button);
+      $("faceOptions").appendChild(button);
     });
+
+    ACCESSORIES.forEach(accessory => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = accessory || "None";
+      button.className =
+        selectedAccessory === accessory ? "selected" : "";
+
+      button.onclick = () => {
+        selectedAccessory = accessory;
+        clearSelectedFile();
+        renderCreatorChoices();
+        updateCreatorPreview();
+      };
+
+      $("accessoryOptions").appendChild(button);
+    });
+
+    COLOURS.forEach(colour => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "colour-choice";
+      button.style.background = colour;
+
+      if (selectedColour === colour) {
+        button.classList.add("selected");
+      }
+
+      button.onclick = () => {
+        selectedColour = colour;
+        clearSelectedFile();
+        renderCreatorChoices();
+        updateCreatorPreview();
+      };
+
+      $("colourOptions").appendChild(button);
+    });
+  }
+
+  function clearSelectedFile() {
+    selectedFile = null;
+    $("pfpUpload").value = "";
+
+    if (previewURL) {
+      URL.revokeObjectURL(previewURL);
+      previewURL = null;
+    }
+
+    $("uploadStatus").textContent =
+      "PNG, JPG or WEBP. Maximum 5MB.";
+  }
+
+  function updateCreatorPreview() {
+    const preview = $("avatarPreview");
+    preview.innerHTML = "";
+    preview.style.background = selectedColour;
+
+    if (selectedFile && previewURL) {
+      const img = document.createElement("img");
+      img.src = previewURL;
+      img.alt = "Profile picture preview";
+      preview.appendChild(img);
+      return;
+    }
+
+    preview.textContent = selectedFace + selectedAccessory;
   }
 
   function openProfileEditor() {
     if (!profile) return;
 
-    selectedAvatar = avatarOf(profile);
+    selectedFace = FACES.includes(profile.avatar_emoji)
+      ? profile.avatar_emoji
+      : "👻";
+
+    selectedAccessory = "";
+    selectedColour = "#fffc00";
+    clearSelectedFile();
+
+    renderCreatorChoices();
+    updateCreatorPreview();
 
     $("profileName").textContent = "@" + profile.username;
-    $("avatarPreview").textContent = selectedAvatar;
-
-    renderAvatarChoices();
     $("profileModalBg").classList.remove("hidden");
   }
 
@@ -738,41 +867,158 @@ footer {
 
   $("cancelProfile").onclick = () => {
     $("profileModalBg").classList.add("hidden");
+    clearSelectedFile();
   };
+
+  $("pfpUpload").onchange = event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+      notice("Choose a JPG, PNG or WEBP image.");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      notice("Your picture must be smaller than 5MB.");
+      event.target.value = "";
+      return;
+    }
+
+    clearSelectedFile();
+    selectedFile = file;
+    previewURL = URL.createObjectURL(file);
+
+    $("uploadStatus").textContent =
+      "Picture ready! Press SAVE PROFILE.";
+
+    updateCreatorPreview();
+  };
+
+  async function uploadAvatar(blob,extension,contentType) {
+    const filePath =
+      user.id + "/avatar-" + Date.now() + "." + extension;
+
+    const {error} = await db.storage
+      .from("profile-pictures")
+      .upload(filePath,blob,{
+        contentType,
+        upsert:false
+      });
+
+    if (error) throw error;
+
+    const {data} = db.storage
+      .from("profile-pictures")
+      .getPublicUrl(filePath);
+
+    return data.publicUrl;
+  }
+
+  async function createAvatarBlob() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+
+    const context = canvas.getContext("2d");
+    context.fillStyle = selectedColour;
+    context.fillRect(0,0,512,512);
+
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.font = "260px Arial";
+    context.fillText(selectedFace,256,260);
+
+    if (selectedAccessory) {
+      context.font = "115px Arial";
+      context.fillText(selectedAccessory,410,105);
+    }
+
+    return new Promise(resolve =>
+      canvas.toBlob(resolve,"image/png")
+    );
+  }
 
   $("saveProfile").onclick = async () => {
     if (!profile || !user) return;
 
-    try {
-      $("saveProfile").disabled = true;
+    const button = $("saveProfile");
 
-      const {data,error} = await db.from("profiles")
-        .update({avatar_emoji:selectedAvatar})
-        .eq("id",user.id)
-        .select()
-        .single();
+    try {
+      button.disabled = true;
+      button.textContent = "SAVING...";
+
+      let avatarUrl;
+
+      if (selectedFile) {
+        const extension = selectedFile.type === "image/png"
+          ? "png"
+          : selectedFile.type === "image/webp"
+            ? "webp"
+            : "jpg";
+
+        avatarUrl = await uploadAvatar(
+          selectedFile,
+          extension,
+          selectedFile.type
+        );
+      } else {
+        const blob = await createAvatarBlob();
+
+        if (!blob) throw new Error("Could not create your avatar.");
+
+        avatarUrl = await uploadAvatar(blob,"png","image/png");
+      }
+
+      const emoji = selectedFace + selectedAccessory;
+
+      const {error} = await db.from("profiles")
+        .update({
+          avatar_emoji:emoji,
+          avatar_url:avatarUrl
+        })
+        .eq("id",user.id);
 
       if (error) throw error;
 
-      profile = data;
+      profile = {
+        ...profile,
+        avatar_emoji:emoji,
+        avatar_url:avatarUrl
+      };
 
       $("profileModalBg").classList.add("hidden");
-
+      clearSelectedFile();
       updateProfileDisplay();
 
-      if (view === "chats") {
-        await loadChats();
-      }
+      if (view === "chats") await loadChats();
+      if (currentConversation) await loadMessages();
 
-      if (currentConversation) {
-        await loadMessages();
-      }
+      notice("Your custom profile has been saved! 👻");
 
-      notice("Profile updated! 👻");
     } catch (error) {
       errorText(error);
     } finally {
-      $("saveProfile").disabled = false;
+      button.disabled = false;
+      button.textContent = "SAVE PROFILE";
+    }
+  };
+
+  // =====================================
+  // LOG OUT
+  // =====================================
+
+  $("logoutButton").onclick = async () => {
+    if (!confirm("Are you sure you want to log out?")) return;
+
+    try {
+      const {error} = await db.auth.signOut();
+      if (error) throw error;
+      showAuth();
+      notice("You have logged out.");
+    } catch (error) {
+      errorText(error);
     }
   };
 
@@ -781,14 +1027,25 @@ footer {
   // =====================================
 
   async function enterApp() {
-    const {data} = await db.auth.getUser();
+    if (entering) return;
+    if (activeUserId && activeUserId === user?.id) return;
 
-    user = data.user;
-
-    if (!user) return showAuth();
+    entering = true;
 
     try {
+      const {data,error} = await db.auth.getUser();
+      if (error) throw error;
+
+      user = data.user;
+
+      if (!user) {
+        showAuth();
+        return;
+      }
+
       await loadProfile();
+
+      activeUserId = user.id;
 
       $("auth").classList.add("hidden");
       $("app").classList.remove("hidden");
@@ -796,14 +1053,18 @@ footer {
 
       await loadChats();
       listenForMessages();
+
     } catch (error) {
       errorText(error);
+    } finally {
+      entering = false;
     }
   }
 
   function showAuth() {
     user = null;
     profile = null;
+    activeUserId = null;
     currentConversation = null;
 
     if (channel) {
@@ -857,7 +1118,7 @@ footer {
 
     for (const conv of conversations || []) {
       let title = conv.name || "Group chat";
-      let avatar = "👥";
+      let person = {avatar_emoji:"👥"};
 
       if (!conv.is_group) {
         const {data:members} = await db
@@ -870,22 +1131,21 @@ footer {
 
         if (otherId) {
           const {data:other} = await db.from("profiles")
-            .select("username,avatar_emoji")
+            .select("username,avatar_emoji,avatar_url")
             .eq("id",otherId)
             .single();
 
           title = other?.username || "Classmate";
-          avatar = avatarOf(other);
+          person = other || person;
         }
       }
 
       const item = document.createElement("div");
-
       item.className = "person" +
         (currentConversation === conv.id ? " selected" : "");
 
       item.innerHTML = `
-        <div class="avatar">${escapeHTML(avatar)}</div>
+        ${avatarMarkup(person)}
         <div class="person-info">
           <strong>${escapeHTML(title)}</strong>
           <small>${conv.is_group
@@ -893,9 +1153,7 @@ footer {
             : "Private chat"}</small>
         </div>`;
 
-      item.onclick = () =>
-        openChat(conv.id,title,conv.is_group);
-
+      item.onclick = () => openChat(conv.id,title,conv.is_group);
       $("list").appendChild(item);
     }
   }
@@ -909,7 +1167,6 @@ footer {
 
     $("chatsTab").classList.toggle("active",view === "chats");
     $("peopleTab").classList.toggle("active",view === "people");
-
     $("groupButton").classList.toggle("hidden",view !== "chats");
 
     $("search").placeholder = view === "people"
@@ -937,7 +1194,6 @@ footer {
     if (view !== "people") return;
 
     clearTimeout(searchTimer);
-
     searchTimer = setTimeout(searchPeople,300);
   };
 
@@ -951,7 +1207,7 @@ footer {
     }
 
     const {data,error} = await db.from("profiles")
-      .select("id,username,avatar_emoji")
+      .select("id,username,avatar_emoji,avatar_url")
       .ilike("username",query + "%")
       .neq("id",user.id)
       .limit(20);
@@ -968,13 +1224,10 @@ footer {
 
     data.forEach(person => {
       const item = document.createElement("div");
-
       item.className = "person";
 
       item.innerHTML = `
-        <div class="avatar">
-          ${escapeHTML(avatarOf(person))}
-        </div>
+        ${avatarMarkup(person)}
         <div class="person-info">
           <strong>${escapeHTML(person.username)}</strong>
           <small>Start a conversation</small>
@@ -982,7 +1235,6 @@ footer {
         <span>+</span>`;
 
       item.onclick = () => createDM(person);
-
       $("list").appendChild(item);
     });
   }
@@ -1016,6 +1268,7 @@ footer {
 
       await switchView("chats");
       await openChat(conv.id,person.username,false);
+
     } catch (error) {
       errorText(error);
     }
@@ -1073,9 +1326,7 @@ footer {
       );
 
       if (missing.length) {
-        throw new Error(
-          "Usernames not found: " + missing.join(", ")
-        );
+        throw new Error("Usernames not found: " + missing.join(", "));
       }
 
       if (!uniquePeople.length) {
@@ -1114,6 +1365,7 @@ footer {
       await openChat(conv.id,name,true);
 
       notice("Group created!");
+
     } catch (error) {
       errorText(error);
     } finally {
@@ -1127,11 +1379,9 @@ footer {
 
   async function openChat(id,title,isGroup) {
     currentConversation = id;
-    currentChatName = title;
     currentIsGroup = isGroup;
 
     $("chatTitle").textContent = title;
-
     $("chatSubtitle").textContent = isGroup
       ? "Group conversation"
       : "Private conversation";
@@ -1148,7 +1398,7 @@ footer {
   }
 
   // =====================================
-  // LOAD MESSAGES AND SENDER AVATARS
+  // LOAD MESSAGES
   // =====================================
 
   async function loadMessages() {
@@ -1163,11 +1413,9 @@ footer {
       .limit(100);
 
     if (error) return errorText(error);
-
     if (conversationAtStart !== currentConversation) return;
 
     const messages = data || [];
-
     const senderIds = [
       ...new Set(messages.map(message => message.sender_id))
     ];
@@ -1177,7 +1425,7 @@ footer {
     if (senderIds.length) {
       const {data:senders,error:senderError} = await db
         .from("profiles")
-        .select("id,username,avatar_emoji")
+        .select("id,username,avatar_emoji,avatar_url")
         .in("id",senderIds);
 
       if (senderError) {
@@ -1200,23 +1448,18 @@ footer {
 
     messages.forEach(message => {
       const mine = message.sender_id === user.id;
-      const sender = senderProfiles[message.sender_id];
+      const sender = mine ? profile : senderProfiles[message.sender_id];
 
       const senderName = mine
         ? "You"
         : sender?.username || "Classmate";
 
-      const senderAvatar = mine
-        ? avatarOf(profile)
-        : avatarOf(sender);
-
       const bubble = document.createElement("div");
-
       bubble.className = "bubble" + (mine ? " mine" : "");
 
       bubble.innerHTML = `
         <div class="message-author">
-          <div class="avatar">${escapeHTML(senderAvatar)}</div>
+          ${avatarMarkup(sender)}
           <div>
             <small>
               ${escapeHTML(senderName)} ·
@@ -1224,9 +1467,7 @@ footer {
             </small>
           </div>
         </div>
-
         <p>${escapeHTML(message.content)}</p>
-
         ${!mine ? `
           <button class="switch danger"
             data-report="${escapeHTML(message.id)}">
@@ -1249,7 +1490,6 @@ footer {
     event.preventDefault();
 
     const content = $("messageInput").value.trim();
-
     if (!content || !currentConversation) return;
 
     $("sendButton").disabled = true;
@@ -1264,8 +1504,8 @@ footer {
       if (error) throw error;
 
       $("messageInput").value = "";
-
       await loadMessages();
+
     } catch (error) {
       errorText(error);
     } finally {
@@ -1279,7 +1519,6 @@ footer {
 
   $("messages").onclick = async event => {
     const button = event.target.closest("[data-report]");
-
     if (!button) return;
 
     const reason = prompt(
@@ -1332,9 +1571,7 @@ footer {
   // =====================================
 
   function listenForMessages() {
-    if (channel) {
-      db.removeChannel(channel);
-    }
+    if (channel) db.removeChannel(channel);
 
     channel = db.channel("snapclass-live-" + user.id)
       .on("postgres_changes",{
@@ -1342,21 +1579,17 @@ footer {
         schema:"public",
         table:"messages"
       },payload => {
-        if (
-          payload.new.conversation_id === currentConversation
-        ) {
+        if (payload.new.conversation_id === currentConversation) {
           loadMessages();
         }
 
-        if (view === "chats") {
-          loadChats();
-        }
+        if (view === "chats") loadChats();
       })
       .subscribe();
   }
 
   // =====================================
-  // START
+  // START AND PERSISTENT LOGIN
   // =====================================
 
   async function start() {
@@ -1367,9 +1600,17 @@ footer {
 
     db = window.supabase.createClient(
       SUPABASE_URL,
-      SUPABASE_KEY
+      SUPABASE_KEY,
+      {
+        auth:{
+          persistSession:true,
+          autoRefreshToken:true,
+          detectSessionInUrl:true
+        }
+      }
     );
 
+    // Supabase stores the session and restores it on future visits.
     db.auth.onAuthStateChange((event,session) => {
       if (event === "SIGNED_IN" && session) {
         setTimeout(() => enterApp(),0);
