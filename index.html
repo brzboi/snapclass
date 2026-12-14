@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffc00">
+<title>SnapClass 👻</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --yellow:#fffc00;
+  --black:#171717;
+  --grey:#f3f3f3;
+  --muted:#888;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f6f6f6;
+  color:var(--black);
+}
+button,input { font:inherit; }
+button { cursor:pointer; }
+.hidden { display:none!important; }
+header {
+  height:68px;
+  background:var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 2px 8px #0001;
+}
+.logo { font-size:25px;font-weight:900; }
+.logo span { font-size:24px; }
+.header-user { font-size:13px;font-weight:bold; }
+main {
+  max-width:1100px;
+  margin:25px auto;
+  padding:0 16px;
+}
+.auth-wrap {
+  max-width:410px;
+  margin:55px auto;
+}
+.panel {
+  background:white;
+  border-radius:18px;
+  padding:23px;
+  box-shadow:0 3px 18px #0000000a;
+}
+.auth-wrap h1 { font-size:30px;margin:0 0 8px; }
+.subtitle { color:var(--muted);font-size:14px;line-height:1.5; }
+input {
+  width:100%;
+  border:1px solid #ddd;
+  border-radius:11px;
+  padding:14px;
+  margin:7px 0;
+  outline:none;
+  background:#fafafa;
+}
+input:focus { border-color:#d0ca00; }
+.primary {
+  border:0;
+  background:var(--yellow);
+  color:#111;
+  padding:13px 18px;
+  border-radius:11px;
+  font-weight:800;
+}
+.primary:hover { background:#eee900; }
+.secondary {
+  border:1px solid #ddd;
+  background:white;
+  padding:11px 14px;
+  border-radius:10px;
+  font-weight:bold;
+}
+.danger { color:#c62828; }
+.auth-wrap button { width:100%;margin-top:10px; }
+.switch {
+  border:0;
+  background:none;
+  text-decoration:underline;
+  font-weight:bold;
+  margin-top:15px;
+}
+#app {
+  display:grid;
+  grid-template-columns:320px 1fr;
+  min-height:650px;
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 3px 18px #0000000a;
+}
+.sidebar {
+  border-right:1px solid #eee;
+  min-width:0;
+}
+.side-head {
+  padding:20px;
+  border-bottom:1px solid #eee;
+}
+.side-head h2 { margin:0 0 12px; }
+.tabs { display:flex;gap:8px; }
+.tabs button {
+  flex:1;
+  border:0;
+  border-radius:9px;
+  padding:10px 5px;
+  background:#f2f2f2;
+  font-weight:bold;
+}
+.tabs button.active { background:var(--yellow); }
+.list { max-height:540px;overflow-y:auto; }
+.person {
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid #f0f0f0;
+  cursor:pointer;
+}
+.person:hover,.person.selected { background:#fffde0; }
+.avatar {
+  width:43px;height:43px;border-radius:50%;
+  background:var(--yellow);
+  display:grid;place-items:center;
+  font-weight:900;font-size:17px;flex-shrink:0;
+}
+.person-info { min-width:0;flex:1; }
+.person-info strong { display:block; }
+.person-info small {
+  display:block;color:#888;margin-top:4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.chat {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:650px;
+}
+.chat-head {
+  padding:18px 20px;
+  border-bottom:1px solid #eee;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.chat-head h3 { margin:0; }
+.chat-head small { color:#888; }
+.messages {
+  flex:1;
+  min-height:400px;
+  max-height:520px;
+  overflow-y:auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:#fafafa;
+}
+.empty {
+  margin:auto;
+  text-align:center;
+  color:#999;
+  line-height:1.6;
+  padding:20px;
+}
+.bubble {
+  max-width:75%;
+  padding:11px 14px;
+  border-radius:16px;
+  background:white;
+  box-shadow:0 1px 4px #0000000b;
+  overflow-wrap:anywhere;
+}
+.bubble.mine {
+  align-self:flex-end;
+  background:var(--yellow);
+}
+.bubble small {
+  display:block;
+  color:#777;
+  font-size:10px;
+  margin-bottom:5px;
+}
+.bubble p { margin:0;white-space:pre-wrap; }
+.composer {
+  display:flex;
+  gap:9px;
+  padding:14px;
+  border-top:1px solid #eee;
+}
+.composer input { margin:0; }
+.composer button { flex-shrink:0; }
+#notice {
+  position:fixed;
+  bottom:20px;left:50%;
+  transform:translateX(-50%);
+  background:#222;color:white;
+  padding:12px 18px;border-radius:12px;
+  z-index:20;font-size:13px;
+  max-width:90%;
+}
+.modal-bg {
+  position:fixed;inset:0;background:#0008;
+  z-index:10;display:grid;place-items:center;
+  padding:15px;
+}
+.modal {
+  background:white;border-radius:18px;
+  padding:22px;width:100%;max-width:420px;
+}
+.modal h2 { margin-top:0; }
+.modal-actions { display:flex;gap:9px;margin-top:12px; }
+.modal-actions button { flex:1; }
+footer {
+  text-align:center;color:#999;
+  font-size:11px;padding:18px;
+}
+@media(max-width:700px) {
+  header { padding:0 15px; }
+  main { margin:10px auto;padding:0 8px; }
+  #app { grid-template-columns:1fr; }
+  .sidebar { border-right:0; }
+  .list { max-height:220px; }
+  .chat { min-height:520px; }
+  .messages { min-height:300px;max-height:420px; }
+  .bubble { max-width:88%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SnapClass <span>👻</span></div>
+  <div class="header-user" id="headerUser">WELCOME</div>
+</header>
+
+<main>
+  <section class="auth-wrap" id="auth">
+    <div class="panel">
+      <h1 id="authTitle">Welcome back 👻</h1>
+      <p class="subtitle" id="authSubtitle">
+        Sign in to chat with your classmates.
+      </p>
+
+      <form id="authForm">
+        <div id="usernameField" class="hidden">
+          <input id="username" placeholder="Choose a username"
+            maxlength="20" autocomplete="username">
+        </div>
+        <input id="email" type="email" placeholder="Email address"
+          required autocomplete="email">
+        <input id="password" type="password" placeholder="Password"
+          required minlength="8" autocomplete="current-password">
+        <button class="primary" id="authButton" type="submit">
+          LOG IN
+        </button>
+      </form>
+
+      <button class="switch" id="switchAuth" type="button">
+        Create an account
+      </button>
+      <p class="subtitle" style="margin-top:20px">
+        Use an account you are allowed to register with.
+        Never share your password.
+      </p>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <aside class="sidebar">
+      <div class="side-head">
+        <h2>Messages 💬</h2>
+        <div class="tabs">
+          <button class="active" id="chatsTab">Chats</button>
+          <button id="peopleTab">People</button>
+        </div>
+        <input id="search" placeholder="Search usernames...">
+        <button class="secondary" id="groupButton" style="width:100%">
+          + Create group
+        </button>
+      </div>
+      <div class="list" id="list">
+        <div class="empty">Your chats will appear here.</div>
+      </div>
+    </aside>
+
+    <section class="chat">
+      <div class="chat-head">
+        <div>
+          <h3 id="chatTitle">Welcome to SnapClass 👻</h3>
+          <small id="chatSubtitle">Choose a chat to get started</small>
+        </div>
+        <button class="secondary" id="reportButton" hidden>
+          Report
+        </button>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="empty">
+          <div style="font-size:48px">👻</div>
+          <strong>Your school chats start here.</strong>
+          <br>Find people or open a conversation.
+        </div>
+      </div>
+
+      <form class="composer" id="messageForm">
+        <input id="messageInput" placeholder="Select a chat first..."
+          maxlength="2000" disabled autocomplete="off">
+        <button class="primary" type="submit" id="sendButton" disabled>
+          SEND
+        </button>
+      </form>
+    </section>
+  </section>
+</main>
+
+<footer>
+  SnapClass is an independent school messaging project.
+  Be kind, protect your privacy and report inappropriate messages.
+</footer>
+
+<div id="notice" class="hidden"></div>
+
+<div class="modal-bg hidden" id="modalBg">
+  <div class="modal">
+    <h2 id="modalTitle">Create a group</h2>
+    <p class="subtitle" id="modalDescription">
+      Add a group name and usernames.
+    </p>
+    <input id="groupName" placeholder="Group name" maxlength="40">
+    <input id="groupMembers" placeholder="Usernames, separated by commas">
+    <div class="modal-actions">
+      <button class="secondary" id="cancelModal">Cancel</button>
+      <button class="primary" id="confirmGroup">CREATE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // =====================================
+  // SNAPCLASS - SUPABASE CONFIGURATION
+  // =====================================
+  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+  const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+  const $ = id => document.getElementById(id);
+
+  let db = null;
+  let user = null;
+  let profile = null;
+  let currentConversation = null;
+  let currentIsGroup = false;
+  let currentChatName = "";
+  let mode = "login";
+  let view = "chats";
+  let channel = null;
+  let refreshTimer = null;
+  let knownMessageIds = new Set();
+
+  function notice(message) {
+    $("notice").textContent = message;
+    $("notice").classList.remove("hidden");
+    clearTimeout(notice.timer);
+    notice.timer = setTimeout(
+      () => $("notice").classList.add("hidden"), 3500
+    );
+  }
+
+  function errorText(error) {
+    console.error(error);
+    notice(error?.message || "Something went wrong.");
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;",
+      '"':"&quot;", "'":"&#39;"
+    })[c]);
+  }
+
+  function initials(name) {
+    return (name || "?").slice(0,2).toUpperCase();
+  }
+
+  function timeText(date) {
+    return new Date(date).toLocaleTimeString([], {
+      hour:"2-digit",minute:"2-digit"
+    });
+  }
+
+  function setupAuthMode() {
+    const signup = mode === "signup";
+    $("authTitle").textContent = signup
+      ? "Create your account 👻" : "Welcome back 👻";
+    $("authSubtitle").textContent = signup
+      ? "Join your school community." : "Sign in to your chats.";
+    $("authButton").textContent = signup ? "SIGN UP" : "LOG IN";
+    $("switchAuth").textContent = signup
+      ? "Already have an account? Log in"
+      : "New here? Create an account";
+    $("usernameField").classList.toggle("hidden", !signup);
+    $("password").autocomplete = signup
+      ? "new-password" : "current-password";
+  }
+
+  $("switchAuth").onclick = () => {
+    mode = mode === "login" ? "signup" : "login";
+    setupAuthMode();
+  };
+
+  $("authForm").onsubmit = async event => {
+    event.preventDefault();
+    if (!db) return notice("Add your Supabase settings first.");
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const username = $("username").value.trim().toLowerCase();
+
+    try {
+      $("authButton").disabled = true;
+
+      if (mode === "signup") {
+        if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+          throw new Error(
+            "Username must be 3-20 characters: letters, numbers or underscores."
+          );
+        }
+
+        const { data, error } = await db.auth.signUp({
+          email,
+          password,
+          options: { data: { username } }
+        });
+        if (error) throw error;
+
+        if (!data.session) {
+          notice("Check your email to confirm your account, then log in.");
+        } else {
+          notice("Account created!");
+        }
+      } else {
+        const { error } = await db.auth.signInWithPassword({
+          email,password
+        });
+        if (error) throw error;
+      }
+    } catch (error) {
+      errorText(error);
+    } finally {
+      $("authButton").disabled = false;
+    }
+  };
+
+  async function loadProfile() {
+    const { data, error } = await db.from("profiles")
+      .select("*").eq("id",user.id).single();
+    if (error) throw error;
+    profile = data;
+    $("headerUser").textContent = "@" + profile.username;
+  }
+
+  async function enterApp() {
+    const { data } = await db.auth.getUser();
+    user = data.user;
+    if (!user) return showAuth();
+
+    try {
+      await loadProfile();
+      $("auth").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      await loadChats();
+      listenForMessages();
+    } catch (error) {
+      errorText(error);
+    }
+  }
+
+  function showAuth() {
+    user = null;
+    profile = null;
+    currentConversation = null;
+    if (channel) db?.removeChannel(channel);
+    $("app").classList.add("hidden");
+    $("auth").classList.remove("hidden");
+    $("headerUser").textContent = "WELCOME";
+  }
+
+  async function loadChats() {
+    if (!user || view !== "chats") return;
+
+    const { data: memberships, error } = await db
+      .from("conversation_members")
+      .select("conversation_id")
+      .eq("user_id",user.id);
+    if (error) throw error;
+
+    const ids = (memberships || []).map(x => x.conversation_id);
+    $("list").innerHTML = "";
+
+    if (!ids.length) {
+      $("list").innerHTML =
+        '<div class="empty">No chats yet.<br>Find someone in People!</div>';
+      return;
+    }
+
+    const { data: conversations, error: convError } = await db
+      .from("conversations")
+      .select("id,name,is_group,created_at")
+      .in("id",ids)
+      .order("created_at",{ascending:false});
+    if (convError) throw convError;
+
+    for (const conv of conversations || []) {
+      let title = conv.name || "Group chat";
+
+      if (!conv.is_group) {
+        const { data: members } = await db
+          .from("conversation_members")
+          .select("user_id")
+          .eq("conversation_id",conv.id)
+          .neq("user_id",user.id);
+
+        const otherId = members?.[0]?.user_id;
+        if (otherId) {
+          const { data: other } = await db.from("profiles")
+            .select("username").eq("id",otherId).single();
+          title = other?.username || "Classmate";
+        }
+      }
+
+      const item = document.createElement("div");
+      item.className = "person" +
+        (currentConversation === conv.id ? " selected" : "");
+      item.innerHTML = `
+        <div class="avatar">${escapeHTML(initials(title))}</div>
+        <div class="person-info">
+          <strong>${escapeHTML(title)}</strong>
+          <small>${conv.is_group ? "Group conversation" : "Private chat"}</small>
+        </div>`;
+      item.onclick = () => openChat(conv.id,title,conv.is_group);
+      $("list").appendChild(item);
+    }
+  }
+
+  async function switchView(next) {
+    view = next;
+    $("chatsTab").classList.toggle("active",view === "chats");
+    $("peopleTab").classList.toggle("active",view === "people");
+    $("groupButton").classList.toggle("hidden",view !== "chats");
+    $("search").placeholder = view === "people"
+      ? "Find a username..." : "Search chats...";
+    $("search").value = "";
+    if (view === "chats") await loadChats();
+    else $("list").innerHTML =
+      '<div class="empty">Search for a classmate above.</div>';
+  }
+
+  $("chatsTab").onclick = () => switchView("chats");
+  $("peopleTab").onclick = () => switchView("people");
+
+  $("search").oninput = async () => {
+    if (view !== "people") return;
+    const query = $("search").value.trim().toLowerCase();
+    if (query.length < 2) {
+      $("list").innerHTML =
+        '<div class="empty">Type at least 2 characters.</div>';
+      return;
+    }
+
+    const { data, error } = await db.from("profiles")
+      .select("id,username")
+      .ilike("username",query + "%")
+      .neq("id",user.id)
+      .limit(20);
+
+    if (error) return errorText(error);
+    $("list").innerHTML = "";
+
+    if (!data?.length) {
+      $("list").innerHTML =
+        '<div class="empty">No classmates found.</div>';
+      return;
+    }
+
+    data.forEach(person => {
+      const item = document.createElement("div");
+      item.className = "person";
+      item.innerHTML = `
+        <div class="avatar">${escapeHTML(initials(person.username))}</div>
+        <div class="person-info">
+          <strong>${escapeHTML(person.username)}</strong>
+          <small>Start a conversation</small>
+        </div>
+        <span>+</span>`;
+      item.onclick = () => createDM(person);
+      $("list").appendChild(item);
+    });
+  };
+
+  async function createDM(person) {
+    try {
+      const { data: conv, error } = await db
+        .from("conversations")
+        .insert({
+          name:null,
+          is_group:false,
+          created_by:user.id
+        })
+        .select().single();
+      if (error) throw error;
+
+      const { error: memberError } = await db
+        .from("conversation_members")
+        .insert([
+          {conversation_id:conv.id,user_id:user.id},
+          {conversation_id:conv.id,user_id:person.id}
+        ]);
+      if (memberError) throw memberError;
+
+      await switchView("chats");
+      await openChat(conv.id,person.username,false);
+    } catch (error) {
+      errorText(error);
+    }
+  }
+
+  $("groupButton").onclick = () => {
+    $("groupName").value = "";
+    $("groupMembers").value = "";
+    $("modalBg").classList.remove("hidden");
+  };
+  $("cancelModal").onclick = () =>
+    $("modalBg").classList.add("hidden");
+
+  $("confirmGroup").onclick = async () => {
+    const name = $("groupName").value.trim();
+    const usernames = $("groupMembers").value
+      .split(",").map(x=>x.trim().toLowerCase())
+      .filter(Boolean);
+
+    if (!name) return notice("Enter a group name.");
+    if (!usernames.length) return notice("Add at least one member.");
+    if (usernames.length > 20) return notice("Maximum 20 invited members.");
+
+    try {
+      $("confirmGroup").disabled = true;
+
+      const { data: people, error: peopleError } = await db
+        .from("profiles").select("id,username")
+        .in("username",usernames);
+      if (peopleError) throw peopleError;
+
+      const uniquePeople = [...new Map(
+        (people || []).map(p=>[p.id,p])
+      ).values()].filter(p=>p.id !== user.id);
+
+      if (uniquePeople.length !== new Set(usernames).size &&
+          uniquePeople.length < usernames.length) {
+        notice("Some usernames were not found. Check the list.");
+      }
+
+      const { data: conv, error } = await db.from("conversations")
+        .insert({
+          name,
+          is_group:true,
+          created_by:user.id
+        }).select().single();
+      if (error) throw error;
+
+      const members = [user.id,...uniquePeople.map(p=>p.id)]
+        .map(id=>({conversation_id:conv.id,user_id:id}));
+
+      const { error: memberError } = await db
+        .from("conversation_members").insert(members);
+      if (memberError) throw memberError;
+
+      $("modalBg").classList.add("hidden");
+      await switchView("chats");
+      await openChat(conv.id,name,true);
+      notice("Group created!");
+    } catch (error) {
+      errorText(error);
+    } finally {
+      $("confirmGroup").disabled = false;
+    }
+  };
+
+  async function openChat(id,title,isGroup) {
+    currentConversation = id;
+    currentChatName = title;
+    currentIsGroup = isGroup;
+    knownMessageIds.clear();
+
+    $("chatTitle").textContent = title;
+    $("chatSubtitle").textContent =
+      isGroup ? "Group conversation" : "Private conversation";
+    $("messageInput").disabled = false;
+    $("messageInput").placeholder = "Write a message...";
+    $("sendButton").disabled = false;
+    $("reportButton").hidden = false;
+
+    await loadChats();
+    await loadMessages();
+    $("messageInput").focus();
+  }
+
+  async function loadMessages() {
+    if (!currentConversation) return;
+
+    const { data, error } = await db.from("messages")
+      .select("id,content,sender_id,created_at")
+      .eq("conversation_id",currentConversation)
+      .order("created_at",{ascending:true})
+      .limit(100);
+
+    if (error) return errorText(error);
+
+    const box = $("messages");
+    box.innerHTML = "";
+
+    if (!data?.length) {
+      box.innerHTML =
+        '<div class="empty">Say hello! 👻<br>This is the start of your chat.</div>';
+      return;
+    }
+
+    data.forEach(message => {
+      knownMessageIds.add(message.id);
+      const mine = message.sender_id === user.id;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble" + (mine ? " mine" : "");
+      bubble.innerHTML = `
+        <small>${mine ? "You" : "Classmate"} ·
+          ${timeText(message.created_at)}</small>
+        <p>${escapeHTML(message.content)}</p>
+        ${!mine ? `<button class="switch danger"
+          data-report="${message.id}">Report message</button>` : ""}`;
+      box.appendChild(bubble);
+    });
+
+    box.scrollTop = box.scrollHeight;
+  }
+
+  $("messageForm").onsubmit = async event => {
+    event.preventDefault();
+    const content = $("messageInput").value.trim();
+    if (!content || !currentConversation) return;
+
+    $("sendButton").disabled = true;
+    try {
+      const { error } = await db.from("messages").insert({
+        conversation_id:currentConversation,
+        sender_id:user.id,
+        content
+      });
+      if (error) throw error;
+      $("messageInput").value = "";
+      await loadMessages();
+    } catch (error) {
+      errorText(error);
+    } finally {
+      $("sendButton").disabled = false;
+    }
+  };
+
+  $("messages").onclick = async event => {
+    const button = event.target.closest("[data-report]");
+    if (!button) return;
+
+    const reason = prompt("Briefly explain why you are reporting this message:");
+    if (!reason?.trim()) return;
+
+    const { error } = await db.from("message_reports").insert({
+      message_id:button.dataset.report,
+      reporter_id:user.id,
+      reason:reason.trim().slice(0,500)
+    });
+
+    if (error) errorText(error);
+    else notice("Report submitted to the moderation team.");
+  };
+
+  $("reportButton").onclick = async () => {
+    if (!currentConversation) return;
+    const reason = prompt("Why are you reporting this conversation?");
+    if (!reason?.trim()) return;
+
+    const { error } = await db.from("conversation_reports").insert({
+      conversation_id:currentConversation,
+      reporter_id:user.id,
+      reason:reason.trim().slice(0,500)
+    });
+    if (error) errorText(error);
+    else notice("Conversation reported.");
+  };
+
+  function listenForMessages() {
+    if (channel) db.removeChannel(channel);
+
+    channel = db.channel("snapclass-live-" + user.id)
+      .on("postgres_changes",{
+        event:"INSERT",
+        schema:"public",
+        table:"messages"
+      },payload => {
+        if (payload.new.conversation_id === currentConversation) {
+          loadMessages();
+        }
+        if (view === "chats") loadChats();
+      })
+      .subscribe();
+  }
+
+  async function start() {
+    if (SUPABASE_URL.startsWith("YOUR_") ||
+        SUPABASE_KEY.startsWith("YOUR_")) {
+      notice("Add your Supabase URL and anon key in index.html.");
+      return;
+    }
+
+    db = window.supabase.createClient(
+      SUPABASE_URL,SUPABASE_KEY
+    );
+
+    db.auth.onAuthStateChange((event,session) => {
+      if (event === "SIGNED_IN" && session) {
+        setTimeout(enterApp,0);
+      }
+      if (event === "SIGNED_OUT") showAuth();
+    });
+
+    const { data } = await db.auth.getSession();
+    if (data.session) await enterApp();
+  }
+
+  $("authButton").disabled = false;
+  setupAuthMode();
+  start();
+})();
+</script>
+</body>
+</html>
